@@ -19,6 +19,7 @@ SistemaDe-EDOs/
 │   └── RK4CircuitoRLC.java
 ├── .gitignore
 └── README.md
+└── grafica_comparativa.png
 ```
 
 | Archivo | Descripción |
@@ -83,7 +84,7 @@ y2' = -0.4 y2 - y1
 Y(0) = [ y1(0), y2(0) ]ᵀ = [ 1.0, 0.0 ]ᵀ
 ```
 
-### Actividad 2: Código completado (fragmentos clave)
+### Actividad 2: Código completado
 
 ```java
 // TODO 1
@@ -108,7 +109,7 @@ Detalles de implementación:
 
 1. Clona el repositorio y entra a la carpeta:
    ```bash
-   git clone https://github.com/<tu-usuario>/RK4-Circuito-RLC.git
+   git clone https://github.com/Marco-Pavia/SistemasDe-EDOs
    cd RK4-Circuito-RLC
    ```
 2. Compila desde la raíz del proyecto:
@@ -197,13 +198,13 @@ n	 t_n	 y1 (Carga)	 y2 (Corr)	 q_exacta	 Error abs
 
 ### Gráfica comparativa
 
-![Gráfica comparativa](resultados/grafica_comparativa.png)
+![Gráfica comparativa](grafica_comparativa.png)
 
 *Izquierda: q(t) exacta contra RK4 con h = 0.2, 0.1 y 0.05. Derecha: error absoluto en escala logarítmica.*
 
 ### 2. Análisis de la ejecución
 
-Efecto de `h` en el intervalo común [0, 5] s (`java -cp out RK4CircuitoRLC <h> <nPuntos>`):
+Efecto de `h` en el intervalo común [0, 5] s (`java -cp out RK4CircuitoRLC`):
 
 | h | Pasos | Error máximo | Error en t = 5 |
 |---|---|---|---|
@@ -216,33 +217,5 @@ Efecto de `h` en el intervalo común [0, 5] s (`java -cp out RK4CircuitoRLC <h> 
 - Al reducir `h` a la mitad el error máximo se divide entre ≈ 16 (2⁴), lo que confirma el orden 4 del método.
 - Con 25 puntos, cada `h` cubre un intervalo distinto (5.0, 2.5 y 1.25 s), por eso la comparación se hizo con 25, 50 y 100 puntos sobre el mismo intervalo [0, 5].
 
-# V. Preguntas breves de análisis (guía para el reporte)
 
-1. **¿Qué representan y1 y y2?** `y1` es la carga en el capacitor (C) y `y2` es la corriente del circuito (A), `i = dq/dt`.
-2. **¿Qué pasa al variar h?** El error disminuye con ≈ h⁴; a costa de más pasos (más cómputo) por unidad de tiempo.
-3. **Ventajas y retos de la forma vectorial:** un mismo código sirve para cualquier sistema de *m* ecuaciones (solo cambia `evaluarSistema`); el reto es manejar bien los vectores intermedios (`Y + h/2·k`) y no mezclar componentes ya actualizadas.
-
-# VI. Consideraciones sobre los datos
-
-- Condiciones iniciales fijas: `q(0) = 1.0 C`, `q'(0) = 0.0 A`.
-- La salida es determinista: no hay aleatoriedad, por lo que los números son idénticos en cualquier equipo.
-- El formato decimal se fija con `Locale.US` (punto decimal), aunque el sistema esté en español.
-- Para cambiar el problema modifica `L`, `R`, `C` y las condiciones iniciales en `RK4CircuitoRLC.java` (y la fórmula de `qExacta`, que depende de esos parámetros).
-
-# VII. Conclusiones
-
-RK4 vectorial resuelve con alta precisión la respuesta subamortiguada del circuito RLC: con solo 25 puntos y h = 0.2 el error máximo es ≈ 2.5×10⁻⁵. El error cae con la cuarta potencia de `h`, y la reducción a variables de estado permite aplicar el método a EDOs de cualquier orden con el mismo código.
-
-# VIII. Reporte
-
-El reporte formal está en `Reporte_Actividad_RK4_RLC.docx` (Times New Roman), con marco teórico, deducción del sistema, código, tabla comparativa, gráficas y conclusiones.
-
-# IX. Repositorio
-
-GitHub: `https://github.com/<tu-usuario>/RK4-Circuito-RLC`
-
-# X. Fuentes consultadas
-
-- Material de clase: *Actividad Tema 6.3 — Sistemas de EDOs y RK4 Vectorial*, SCC-1017 Métodos Numéricos, ITSX.
-- Burden, R. L. y Faires, J. D. *Análisis numérico* (capítulo de problemas de valor inicial).
-- Documentación de Java SE: `Math`, `System.out.printf`.
+GitHub: `https://github.com/Marco-Pavia/SistemasDe-EDOs`
